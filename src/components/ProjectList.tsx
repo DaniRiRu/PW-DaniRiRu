@@ -1,4 +1,4 @@
-import type { Project } from "../data/Projects.ts";
+import type {Project} from "../data/Projects.ts";
 import ProjectRow from "./ProjectRow.tsx";
 
 type ProjectListProp = {
@@ -19,7 +19,12 @@ export default function ProjectList({
                     key={project.id}
                     project={project}
                     selected={index === selectedIndex}
-                    onSelect={() => onSelectedProject(index)}
+                    onSelect={() => {
+                        if (selectedIndex == index) {
+                            window.open(project.githubUrl, "_blank")
+                        }
+                        onSelectedProject(index)
+                    }}
                 />
             ))}
         </div>

@@ -1,4 +1,4 @@
-import type { Project } from "../data/Projects.ts";
+import type {Project} from "../data/Projects.ts";
 
 type ProjectProp = {
     project: Project;
@@ -35,6 +35,7 @@ export default function ProjectRow({
             <div className="project-row-expanded">
                 <p>{project.description}</p>
                 <strong>{project.year}</strong>
+                <strong>{project.techStack}</strong>
             </div>
         </button>
     );
