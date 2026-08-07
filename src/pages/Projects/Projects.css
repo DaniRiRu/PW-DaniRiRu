@@ -1,0 +1,565 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================
+   Full-screen page
+========================= */
+
+.projects-page {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+
+    isolation: isolate;
+    background-image: url("../../assets/projectsBackground.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =========================
+   Page title
+========================= */
+
+.projects-page > h1 {
+    position: absolute;
+    top: 10.6%;
+    left: 2.8%;
+    z-index: 30;
+
+    margin: 0;
+
+    color: white;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 1000;
+    line-height: 0.8;
+    letter-spacing: -0.095em;
+    text-transform: uppercase;
+
+    transform: rotate(-6deg);
+    transform-origin: top left;
+
+    text-shadow: 0.065em 0.065em 0 black,
+    0.12em 0.12em 0 red;
+}
+
+.projects-page > h1::before {
+    position: absolute;
+    inset: -0.14em -0.2em -0.18em -0.1em;
+    z-index: -1;
+
+    content: "";
+    background: black;
+
+    clip-path: polygon(
+            0 8%,
+            86% 0,
+            100% 72%,
+            72% 100%,
+            14% 88%,
+            3% 100%
+    );
+}
+
+/* =========================
+   Top banner
+========================= */
+
+.projects-page > header {
+    position: absolute;
+    top: 3%;
+    left: 29%;
+    z-index: 15;
+
+    width: 74%;
+    height: 14%;
+
+    color: transparent;
+    user-select: none;
+    background: black;
+
+    clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 72%,
+            2% 100%
+    );
+
+    transform: rotate(-1.5deg);
+    transform-origin: top left;
+}
+
+/* =========================
+   Subtitle
+========================= */
+
+.projects-page > p {
+    position: absolute;
+    top: 8.5%;
+    left: 38%;
+    z-index: 20;
+
+    margin: 0;
+    padding: 0.45rem 1.4rem 0.55rem;
+
+    color: white;
+    font-size: clamp(1rem, 1.75vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+
+    background: black;
+
+    transform: rotate(-1.5deg) skewX(-8deg);
+}
+
+/* =========================
+   Project list
+========================= */
+
+.projectList {
+    position: absolute;
+    top: 15%;
+    left: 30%;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    width: 72%;
+    height: 90%;
+
+    padding: 1rem 1rem 5rem 3rem;
+
+    overflow-y: scroll;
+    overflow-x: visible;
+
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scrollbar-width: none;
+}
+
+.projectList::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================
+   Base project row
+========================= */
+
+.project-row {
+    position: relative;
+    flex: 0 0 auto;
+
+    width: 100%;
+    min-height: 5.25rem;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 0.45rem solid black;
+
+    color: #222;
+    text-align: left;
+    cursor: pointer;
+
+    background: rgb(245 245 242 / 96%);
+
+    box-shadow: 0.75rem 0.75rem 0 black;
+
+    transform: skewX(-7deg) rotate(-1.5deg);
+
+    transform-origin: left center;
+    scroll-snap-align: center;
+
+    transition: min-height 220ms ease,
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+/* Stagger rows */
+
+.project-row:nth-child(even) {
+    width: calc(100% - 1.5rem);
+    margin-left: 1.5rem;
+}
+
+.project-row:nth-child(3n) {
+    width: calc(100% - 3rem);
+    margin-left: 3rem;
+}
+
+/* Undo outer skew for content */
+
+.project-row > * {
+    transform: skewX(7deg);
+}
+
+/* =========================
+   Row summary
+========================= */
+
+.project-row-summary {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+
+    width: 100%;
+    min-height: 4.35rem;
+
+    align-items: center;
+}
+
+.project-row-number {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+
+    height: 100%;
+
+    font-weight: 1000;
+}
+
+.project-row-number::after {
+    position: absolute;
+    top: 10%;
+    right: 0;
+
+    width: 0.4rem;
+    height: 80%;
+
+    content: "";
+    background: black;
+
+    transform: skewX(-7deg);
+}
+
+.project-row-number span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.project-row-number strong {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.project-row-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+
+    min-width: 0;
+
+    padding: 0.7rem 1.5rem;
+}
+
+.project-row-heading h2 {
+    margin: 0;
+
+    overflow: hidden;
+
+    color: #bdbdbd;
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    font-weight: 900;
+    line-height: 1;
+
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.project-row-heading span {
+    color: #222;
+    font-size: 0.8rem;
+    font-weight: 1000;
+    text-transform: uppercase;
+}
+
+/* =========================
+   Collapsed extra content
+========================= */
+
+.project-row-expanded {
+    max-height: 0;
+
+    margin: 0 2rem 0 7rem;
+    padding: 0;
+
+    overflow: hidden;
+    opacity: 0;
+
+    transition: max-height 220ms ease,
+    padding 220ms ease,
+    opacity 160ms ease;
+}
+
+.project-row-expanded p {
+    margin: 0;
+
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.project-row-expanded strong {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 1000;
+    white-space: nowrap;
+}
+
+/* =========================
+   Selected row
+========================= */
+
+.project-row--selected {
+    z-index: 20;
+
+    min-height: 22rem;
+
+    color: white;
+    background: rgb(235 20 45 / 97%);
+
+    box-shadow: 1rem 1rem 0 black,
+    1.4rem 1.4rem 0 rgb(255 255 255 / 20%);
+
+    transform: skewX(-7deg) rotate(-2deg) translateX(-2rem) scale(1.015);
+}
+
+/* =========================
+   Selected row summary
+========================= */
+
+.project-row--selected .project-row-summary {
+    min-height: 8rem;
+}
+
+.project-row--selected .project-row-number strong {
+    color: white;
+    font-size: clamp(4rem, 6vw, 6.5rem);
+}
+
+.project-row--selected .project-row-number span {
+    color: white;
+    font-size: 0.95rem;
+}
+
+.project-row--selected .project-row-heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    padding: 1.2rem 2rem;
+}
+
+.project-row--selected .project-row-heading h2 {
+    color: white;
+    font-size: clamp(2.8rem, 4.5vw, 5rem);
+    font-weight: 500;
+    line-height: 0.9;
+}
+
+.project-row--selected .project-row-heading span {
+    color: white;
+    font-size: 1.15rem;
+}
+
+/* =========================
+   Selected extra content
+========================= */
+
+.project-row--selected .project-row-expanded {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+
+    max-height: 10rem;
+
+    margin: 0 2.5rem 0 7rem;
+    padding: 1.25rem 0 1rem;
+
+    border-top: 0.3rem solid black;
+
+    opacity: 1;
+}
+
+/* =========================
+   Hover and focus
+========================= */
+
+.project-row:not(.project-row--selected) {
+    opacity: 0.88;
+}
+
+.project-row:not(.project-row--selected):hover {
+    opacity: 1;
+
+    transform: skewX(-7deg) rotate(-1.5deg) translateX(-0.65rem);
+}
+
+.project-row:focus-visible {
+    z-index: 30;
+
+    outline: 0.3rem solid white;
+    outline-offset: 0.25rem;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+    .projects-page > h1 {
+        top: 4%;
+        left: 2%;
+
+        font-size: clamp(3.5rem, 12vw, 5.5rem);
+    }
+
+    .projects-page > header {
+        top: 6%;
+        left: 20%;
+
+        width: 85%;
+        height: 13%;
+    }
+
+    .projects-page > p {
+        top: 11%;
+        left: 35%;
+
+        font-size: 1rem;
+    }
+
+    .projectList {
+        top: 22%;
+        left: 8%;
+
+        width: 94%;
+        height: 76%;
+
+        padding-left: 3rem;
+    }
+
+    .project-row:nth-child(even),
+    .project-row:nth-child(3n) {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .project-row--selected {
+        min-height: 20rem;
+
+        transform: skewX(-7deg) rotate(-2deg) translateX(-0.75rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-page > h1 {
+        top: 3%;
+        left: 1rem;
+
+        font-size: 3rem;
+    }
+
+    .projects-page > header {
+        top: 6.5rem;
+        left: 16%;
+
+        width: 92%;
+        height: 5rem;
+    }
+
+    .projects-page > p {
+        top: 8rem;
+        left: 28%;
+
+        font-size: 0.9rem;
+    }
+
+    .projectList {
+        top: 20%;
+        left: 0;
+
+        width: 100%;
+
+        padding-inline: 1rem;
+    }
+
+    .project-row-summary {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+
+    .project-row-heading {
+        padding-inline: 1rem;
+    }
+
+    .project-row--selected {
+        min-height: 18rem;
+
+        transform: skewX(-7deg) rotate(-2deg);
+    }
+
+    .project-row--selected .project-row-number strong {
+        font-size: 3.5rem;
+    }
+
+    .project-row--selected .project-row-heading h2 {
+        font-size: 2.3rem;
+    }
+
+    .project-row--selected .project-row-expanded {
+        grid-template-columns: 1fr;
+        margin-left: 4.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-page-video {
+        display: none;
+    }
+
+    .projects-page {
+        background: black;
+    }
+
+    .project-row,
+    .project-row-expanded,
+    .projectList {
+        scroll-behavior: auto;
+        transition: none;
+    }
+}
