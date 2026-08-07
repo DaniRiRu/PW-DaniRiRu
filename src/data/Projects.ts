@@ -68,7 +68,7 @@ export const projects: Project[] = [
         title: "Java Assembler",
         year: "2025-26",
         description: "Built an assembler that converts a made up version of assembly code in java",
-        status: "INPROGRESS",
+        status: "ARCHIEVED",
         techStack: "Java",
         githubUrl: "https://github.com/DaniRiRu"
     },

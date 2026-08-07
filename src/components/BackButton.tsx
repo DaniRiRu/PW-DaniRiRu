@@ -10,15 +10,6 @@ export default function BackButton({
                                    }: BackButtonProp) {
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
-            const target = event.target as HTMLElement;
-
-            if (
-                target.tagName === "INPUT" ||
-                target.tagName === "TEXTAREA" ||
-                target.isContentEditable
-            ) {
-                return;
-            }
 
             if (
                 event.key.toLowerCase() === "c" &&
