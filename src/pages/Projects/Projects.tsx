@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 
-import BackButton from "../../components/BackButton.tsx";
+import BackButton from "../../components/BackButton/BackButton.tsx";
 import ProjectList from "../../components/ProjectList.tsx";
 
 import {projects} from "../../data/Projects.ts";
