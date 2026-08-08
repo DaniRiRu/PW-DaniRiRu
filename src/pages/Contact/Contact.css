@@ -1,0 +1,13 @@
+.contact-page {
+
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+
+    overflow: hidden;
+    isolation: isolate;
+    background-image: url("../../assets/contactbackground.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
