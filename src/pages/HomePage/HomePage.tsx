@@ -1,9 +1,9 @@
 import MenuList from "../../components/MenuList";
 
-import aboutPreview from "../../assets/hero.png";
-import resumePreview from "../../assets/hero.png";
-import contactPreview from "../../assets/hero.png";
-import projectsPreview from "../../assets/vite.svg";
+import aboutPreview from "../../assets/aboutmenu.png";
+import contactPreview from "../../assets/contactmenu.png";
+import resumePreview from "../../assets/resumemenu.png";
+import projectsPreview from "../../assets/projectsmenu.png";
 
 import "./HomePage.css";
 

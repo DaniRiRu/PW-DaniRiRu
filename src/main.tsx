@@ -11,6 +11,8 @@ import Projects from "./pages/Projects/Projects.tsx";
 
 import HomePage from "./pages/HomePage/HomePage.tsx";
 
+import About from "./pages/About/About.tsx";
+
 /*
     Import these once you have actually
     created the pages.
@@ -40,14 +42,14 @@ const router = createBrowserRouter([
                 element: <Projects/>,
             },
 
-            /*
-            Add these when the pages exist:
-
             {
                 path: "/About",
-                element: <About />,
+                element: <About/>,
             },
 
+
+            /*
+            Add these when the pages exist:
             {
                 path: "/Resume",
                 element: <Resume />,
