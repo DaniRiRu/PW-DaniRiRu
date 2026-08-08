@@ -1,0 +1,65 @@
+.transition-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 999999;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    pointer-events: all;
+}
+
+.transition-panel {
+    position: absolute;
+    inset: 0;
+
+    width: 110vw;
+    height: 100vh;
+
+    transform-origin: left center;
+}
+
+.transition-panel--red {
+    z-index: 3;
+
+    background: #ff0033;
+
+    clip-path: polygon(
+            0 0,
+            94% 0,
+            100% 12%,
+            96% 100%,
+            0 100%
+    );
+}
+
+.transition-panel--black {
+    z-index: 2;
+
+    background: #000000;
+
+    clip-path: polygon(
+            0 0,
+            97% 0,
+            100% 88%,
+            91% 100%,
+            0 100%
+    );
+}
+
+.transition-panel--white {
+    z-index: 1;
+
+    background: #ffffff;
+
+    clip-path: polygon(
+            0 3%,
+            91% 0,
+            100% 18%,
+            95% 97%,
+            0 100%
+    );
+}
