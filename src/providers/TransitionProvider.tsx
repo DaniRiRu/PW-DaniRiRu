@@ -2,7 +2,7 @@ import {createContext, type ReactNode, useState,} from "react";
 
 import {useNavigate} from "react-router-dom";
 
-import PageTransition from "../components/PageTransition";
+import PageTransition from "../components/PageTransition/PageTransition.tsx";
 
 type TransitionContextType = {
     startTransition: (path: string) => void;

@@ -10,12 +10,8 @@
     min-height: 100vh;
 
     overflow: hidden;
-
     isolation: isolate;
 
-    /*
-       SAME background as Projects
-    */
     background-image: url("../../assets/about.jpg");
     background-size: cover;
     background-position: center;
@@ -25,7 +21,6 @@
 
 /* =========================
    Back button
-   top-left
 ========================= */
 
 .about-page .back-button {
@@ -43,10 +38,6 @@
 
 /* =========================
    ABOUT title
-   bottom-left
-
-   Same visual treatment as
-   Projects h1
 ========================= */
 
 .about-page > header {
@@ -54,6 +45,9 @@
 
     left: 65%;
     bottom: 4%;
+
+    right: auto;
+    top: auto;
 
     z-index: 30;
 
@@ -63,9 +57,7 @@
 
     font-size: clamp(3.5rem, 7vw, 7rem);
     font-weight: 1000;
-
     line-height: 0.8;
-
     letter-spacing: -0.095em;
 
     text-transform: uppercase;
@@ -76,12 +68,6 @@
     text-shadow: 0.065em 0.065em 0 black,
     0.12em 0.12em 0 red;
 }
-
-
-/*
-   Same black polygon behind
-   the Projects heading
-*/
 
 .about-page > header::before {
     position: absolute;
@@ -106,18 +92,17 @@
 
 
 /* =========================
-   Description
-   bottom-right
-
-   Same treatment as the
-   Projects subtitle
+   Subtitle / description
 ========================= */
 
 .about-page > p {
     position: absolute;
 
     left: 2%;
-    bottom: 9%;
+    bottom: 5%;
+
+    right: auto;
+    top: auto;
 
     z-index: 20;
 
@@ -136,20 +121,12 @@
     );
 
     font-weight: 900;
-
     line-height: 1.25;
 
     background: black;
 
     transform: rotate(-1.5deg) skewX(-8deg);
 }
-
-
-/*
-   Optional little irregular
-   extension so the description
-   feels less rectangular
-*/
 
 .about-page > p::before {
     position: absolute;
@@ -172,66 +149,220 @@
 
 
 /* =========================
-   Responsive
+   Modal position
+========================= */
+
+.about-modal {
+    position: absolute;
+
+    top: 52%;
+    left: 35%;
+
+    z-index: 40;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================
+   Make modal smaller
+========================= */
+
+.about-modal .modal {
+    width: min(44rem, 72vw);
+}
+
+
+/* =========================
+   About modal content
+========================= */
+
+.about-modal-content {
+    display: grid;
+
+    grid-template-columns:
+        11rem
+        minmax(0, 1fr);
+
+    gap: 1.5rem;
+
+    width: 100%;
+
+    padding: 0.75rem 0.75rem 1rem;
+
+    align-items: center;
+}
+
+
+/* =========================
+   Photo
+========================= */
+
+.about-modal-photo {
+    justify-self: center;
+
+    transform: rotate(-3deg);
+}
+
+.about-modal-photo img {
+    display: block;
+
+    width: 10rem;
+    height: 13rem;
+
+    object-fit: cover;
+
+    border: 0.2rem solid white;
+
+    box-shadow: 0.4rem 0.4rem 0 black;
+}
+
+
+/* =========================
+   Bio text
+========================= */
+
+.about-modal-text {
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(
+            0.95rem,
+            1.05vw,
+            1.1rem
+    );
+
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+
+/* =========================
+   Tablet
 ========================= */
 
 @media (max-width: 900px) {
-
     .about-page .back-button {
         top: 1.5rem;
         left: 1.5rem;
     }
 
-
     .about-page > header {
-        left: 2%;
+        left: 55%;
+        bottom: 5%;
 
-        bottom: 6%;
+        right: auto;
+        top: auto;
 
         font-size: clamp(
                 3.5rem,
-                12vw,
+                9vw,
                 5.5rem
         );
     }
 
-
     .about-page > p {
-        right: 3%;
-        bottom: 9%;
+        left: 3%;
+        bottom: 8%;
 
-        width: 48vw;
+        right: auto;
+        top: auto;
+
+        width: 42vw;
 
         font-size: 1rem;
+    }
+
+    .about-modal {
+        top: 45%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+    }
+
+    .about-modal .modal {
+        width: min(42rem, 82vw);
+    }
+
+    .about-modal-content {
+        grid-template-columns:
+            10rem
+            minmax(0, 1fr);
+
+        gap: 1.25rem;
+    }
+
+    .about-modal-photo img {
+        width: 9rem;
+        height: 12rem;
     }
 }
 
 
-@media (max-width: 600px) {
+/* =========================
+   Mobile
+========================= */
 
+@media (max-width: 600px) {
     .about-page .back-button {
         top: 1rem;
         left: 1rem;
     }
 
-
     .about-page > header {
         left: 1rem;
-        bottom: 4%;
+        bottom: 3%;
+
+        right: auto;
+        top: auto;
 
         font-size: 3rem;
     }
 
-
     .about-page > p {
-        right: 1rem;
-        bottom: 26%;
+        left: 1rem;
+        bottom: 16%;
 
-        width: min(
-                80vw,
-                28rem
-        );
+        right: auto;
+        top: auto;
+
+        width: min(80vw, 28rem);
 
         font-size: 0.9rem;
+    }
+
+    .about-modal {
+        top: 44%;
+        left: 50%;
+
+        width: 88vw;
+
+        transform: translate(-50%, -50%);
+    }
+
+    .about-modal .modal {
+        width: 100%;
+    }
+
+    .about-modal-content {
+        grid-template-columns: 1fr;
+
+        gap: 1rem;
+    }
+
+    .about-modal-photo {
+        justify-self: center;
+    }
+
+    .about-modal-photo img {
+        width: 8rem;
+        height: 10rem;
+    }
+
+    .about-modal-text {
+        font-size: 0.95rem;
     }
 }

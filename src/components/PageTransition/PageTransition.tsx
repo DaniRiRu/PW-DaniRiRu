@@ -1,6 +1,6 @@
 import {motion} from "framer-motion";
 
-import transitionVideo from "../assets/transition.mp4";
+import transitionVideo from "../../assets/transition.mp4";
 
 import "./PageTransition.css";
 
