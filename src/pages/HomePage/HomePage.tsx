@@ -21,7 +21,7 @@ export default function MainMenu() {
         },
         {
             label: "Resume",
-            route: "/Resume",
+            href: "https://drive.google.com/uc?export=download&id=1p5TFEfFLipTX7SDUoeLAS4S2Q3FnxxZl",
             image: resumePreview,
         },
         {

@@ -3,12 +3,22 @@ import {useState} from "react";
 import MenuRow from "./MenuRow";
 import usePageTransition from "../hooks/usePageTransition";
 
+type MenuItem =
+    | {
+    label: string;
+    route: string;
+    href?: never;
+    image: string;
+}
+    | {
+    label: string;
+    href: string;
+    route?: never;
+    image: string;
+};
+
 type MenuListProps = {
-    items: {
-        label: string;
-        route: string;
-        image: string;
-    }[];
+    items: MenuItem[];
 };
 
 export default function MenuList({
@@ -26,9 +36,18 @@ export default function MenuList({
 
         setSelectedIndex(index);
 
-        setAnimKey(
-            (current) => current + 1
-        );
+        setAnimKey((current) => current + 1);
+    }
+
+    function handleClick(item: MenuItem) {
+        if ("href" in item) {
+            // @ts-expect-error
+            // eslint-disable-next-line react-hooks/immutability
+            window.location.href = item.href;
+            return;
+        }
+
+        startTransition(item.route);
     }
 
     return (
@@ -45,18 +64,12 @@ export default function MenuList({
             <nav className="menu-list">
                 {items.map((item, index) => (
                     <MenuRow
-                        key={item.route}
+                        key={item.label}
                         label={item.label}
-                        selected={
-                            index === selectedIndex
-                        }
+                        selected={index === selectedIndex}
                         animKey={animKey}
-                        onMouseEnter={() =>
-                            selectRow(index)
-                        }
-                        onClick={() =>
-                            startTransition(item.route)
-                        }
+                        onMouseEnter={() => selectRow(index)}
+                        onClick={() => handleClick(item)}
                     />
                 ))}
             </nav>
