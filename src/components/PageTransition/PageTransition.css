@@ -1,0 +1,90 @@
+/* =========================
+   TRANSITION OVERLAY
+========================= */
+
+.page-transition-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 999999;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    pointer-events: all;
+}
+
+/* =========================
+   VIDEO
+========================= */
+
+.page-transition-video {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    display: block;
+
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+}
+
+/* =========================
+   COMMON PANEL
+========================= */
+
+.page-transition-block {
+    position: absolute;
+    inset: 0;
+
+    width: 110vw;
+    height: 100vh;
+
+    pointer-events: none;
+}
+
+/* =========================
+   RED LAYER
+========================= */
+
+.page-transition-block--red {
+    z-index: 2;
+
+    background: #ff0033;
+
+    clip-path: polygon(
+            0 0,
+            94% 0,
+            100% 10%,
+            97% 86%,
+            91% 100%,
+            0 100%
+    );
+}
+
+/* =========================
+   WHITE ACCENT
+========================= */
+
+.page-transition-block--white {
+    z-index: 1;
+
+    background: #ffffff;
+
+    clip-path: polygon(
+            0 3%,
+            90% 0,
+            100% 15%,
+            96% 96%,
+            87% 100%,
+            0 97%
+    );
+}

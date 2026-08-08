@@ -1,7 +1,7 @@
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
 
 import MenuRow from "./MenuRow";
+import usePageTransition from "../hooks/usePageTransition";
 
 type MenuListProps = {
     items: {
@@ -17,7 +17,7 @@ export default function MenuList({
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [animKey, setAnimKey] = useState(0);
 
-    const navigate = useNavigate();
+    const {startTransition} = usePageTransition();
 
     function selectRow(index: number) {
         if (index === selectedIndex) {
@@ -25,7 +25,10 @@ export default function MenuList({
         }
 
         setSelectedIndex(index);
-        setAnimKey((current) => current + 1);
+
+        setAnimKey(
+            (current) => current + 1
+        );
     }
 
     return (
@@ -44,10 +47,16 @@ export default function MenuList({
                     <MenuRow
                         key={item.route}
                         label={item.label}
-                        selected={index === selectedIndex}
+                        selected={
+                            index === selectedIndex
+                        }
                         animKey={animKey}
-                        onMouseEnter={() => selectRow(index)}
-                        onClick={() => navigate(item.route)}
+                        onMouseEnter={() =>
+                            selectRow(index)
+                        }
+                        onClick={() =>
+                            startTransition(item.route)
+                        }
                     />
                 ))}
             </nav>

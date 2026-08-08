@@ -1,5 +1,4 @@
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
 
 import BackButton from "../../components/BackButton/BackButton.tsx";
 import ProjectList from "../../components/ProjectList.tsx";
@@ -8,11 +7,12 @@ import {projects} from "../../data/Projects.ts";
 
 
 import "./Projects.css";
+import usePageTransition from "../../hooks/usePageTransition.ts";
 
 export default function Projects() {
     const [selectedIndex, setSelectedIndex] =
         useState(1);
-    const navigate = useNavigate()
+    const {startTransition} = usePageTransition();
     return (
         <main className="projects-page">
             <header>
@@ -34,7 +34,7 @@ export default function Projects() {
             />
 
             <BackButton
-                onBack={() => navigate("/Home")
+                onBack={() => startTransition("/Home")
                 }
             />
         </main>
