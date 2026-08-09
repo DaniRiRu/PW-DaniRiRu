@@ -1,4 +1,5 @@
 .contact-page {
+    position: relative;
 
     width: 100vw;
     height: 100vh;
@@ -6,8 +7,260 @@
 
     overflow: hidden;
     isolation: isolate;
+
     background-image: url("../../assets/contactbackground.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+
+/* =========================
+   CONTACT TITLE
+========================= */
+
+.contact-page > header {
+    position: absolute;
+
+    left: 65%;
+    top: 10%;
+
+    z-index: 30;
+
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 1000;
+    line-height: 0.8;
+    letter-spacing: -0.095em;
+
+    text-transform: uppercase;
+
+    transform: rotate(-6deg);
+    transform-origin: bottom left;
+
+    text-shadow: 0.065em 0.065em 0 black,
+    0.12em 0.12em 0 red;
+}
+
+.contact-page > header::before {
+    position: absolute;
+
+    inset: -0.14em -0.2em -0.18em -0.1em;
+
+    z-index: -1;
+
+    content: "";
+
+    background: black;
+
+    clip-path: polygon(
+            0 8%,
+            86% 0,
+            100% 72%,
+            72% 100%,
+            14% 88%,
+            3% 100%
+    );
+}
+
+
+/* =========================
+   SUBTITLE
+========================= */
+
+.contact-page > p {
+    position: absolute;
+
+    left: 2%;
+    bottom: 5%;
+
+    z-index: 20;
+
+    width: min(38rem, 45vw);
+
+    margin: 0;
+    padding: 0.8rem 1.6rem 0.9rem;
+
+    color: white;
+
+    font-size: clamp(1rem, 1.75vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1.25;
+
+    background: black;
+
+    transform: rotate(-1.5deg) skewX(-8deg);
+}
+
+.contact-page > p::before {
+    position: absolute;
+
+    inset: -0.2rem -1rem -0.25rem -0.5rem;
+
+    z-index: -1;
+
+    content: "";
+
+    background: black;
+
+    clip-path: polygon(
+            2% 0,
+            100% 8%,
+            96% 100%,
+            0 88%
+    );
+}
+
+
+/* =========================
+   SOCIALS CONTAINER
+========================= */
+
+.contact-links {
+    position: absolute;
+
+    top: 55%;
+    left: 80%;
+
+    z-index: 40;
+
+    /*
+     * The rows themselves go vertically.
+     *
+     * Row 1
+     * Row 2
+     * Row 3
+     */
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 2rem;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================
+   SOCIAL ROW
+========================= */
+
+.contact-row {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 3rem;
+}
+
+.contact-row a {
+    display: block;
+
+    line-height: 0;
+
+    text-decoration: none;
+}
+
+
+/* =========================
+   SOCIAL IMAGES
+========================= */
+
+.contact-row img {
+    display: block;
+
+    width: 120px;
+    height: 120px;
+
+    object-fit: contain;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.contact-row a:hover img {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+.contact-row a:active img {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.contact-page .back-button {
+    position: absolute !important;
+
+    top: 3rem;
+    left: 3rem;
+
+    right: auto !important;
+    bottom: auto !important;
+
+    z-index: 100;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 800px) {
+
+    .contact-page > header {
+        left: 50%;
+        top: 12%;
+
+        font-size: clamp(3rem, 14vw, 5rem);
+
+        transform: translateX(-50%) rotate(-6deg);
+    }
+
+
+    /* Move socials into the middle on mobile */
+    .contact-links {
+        top: 50%;
+        left: 50%;
+
+        gap: 1.25rem;
+    }
+
+
+    /* Keep each row horizontal */
+    .contact-row {
+        gap: 1.25rem;
+    }
+
+
+    /* Smaller icons */
+    .contact-row img {
+        width: 65px;
+        height: 65px;
+    }
+
+
+    .contact-page > p {
+        left: 5%;
+        bottom: 5%;
+
+        width: 82vw;
+    }
+
+
+    .contact-page .back-button {
+        top: 1.5rem;
+        left: 1.5rem;
+    }
 }

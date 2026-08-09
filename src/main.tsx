@@ -1,7 +1,7 @@
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 
-import {createBrowserRouter, RouterProvider,} from "react-router-dom";
+import {createBrowserRouter, Navigate, RouterProvider,} from "react-router-dom";
 
 import "./index.css";
 
@@ -33,6 +33,10 @@ const router = createBrowserRouter([
         element: <RootLayout/>,
 
         children: [
+            {
+                path: "/",
+                element: <Navigate to="/Home" replace/>,
+            },
             {
                 path: "/Home",
                 element: <HomePage/>,
